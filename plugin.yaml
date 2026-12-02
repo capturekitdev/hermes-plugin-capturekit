@@ -1,5 +1,5 @@
 name: capturekit
-version: 1.1.0
+version: 1.1.1
 description: "Web pages for Hermes: clean Markdown of any page, screenshots and PDFs (full page, element or mobile view), and AI page analysis, through the CaptureKit API. Also a web_extract backend."
 author: CaptureKit
 license: MIT

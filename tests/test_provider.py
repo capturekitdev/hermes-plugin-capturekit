@@ -44,20 +44,20 @@ class Calls(list):
             self.append({"request": request, "timeout": timeout})
             return FakeResponse(json.dumps(payload).encode())
 
-        self.monkeypatch.setattr(_client.urllib.request, "urlopen", urlopen)
+        self.monkeypatch.setattr(_client._OPENER, "open", urlopen)
 
     def fail(self, status, body):
         def urlopen(request, timeout):
             self.append({"request": request, "timeout": timeout})
             raise urllib.error.HTTPError(request.full_url, status, "error", {}, io.BytesIO(json.dumps(body).encode()))
 
-        self.monkeypatch.setattr(_client.urllib.request, "urlopen", urlopen)
+        self.monkeypatch.setattr(_client._OPENER, "open", urlopen)
 
     def unreachable(self):
         def urlopen(request, timeout):
             raise urllib.error.URLError("down")
 
-        self.monkeypatch.setattr(_client.urllib.request, "urlopen", urlopen)
+        self.monkeypatch.setattr(_client._OPENER, "open", urlopen)
 
 
 @pytest.fixture

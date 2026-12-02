@@ -137,7 +137,7 @@ The backend is extract only, so keep a search backend for `web_search`. The tool
 
 ## What it does on your machine
 
-- **Network:** calls `https://api.capturekit.dev` only, with your `CAPTUREKIT_API_KEY`. Calls use credits on your CaptureKit account.
+- **Network:** calls `https://api.capturekit.dev` only, with your `CAPTUREKIT_API_KEY`. Calls use credits on your CaptureKit account. A redirect to any other address is refused, so the key never leaves the API host.
 - **Files:** `capturekit_screenshot` writes one image or PDF per call in `$HERMES_HOME/cache/screenshots/`. No other tool writes files.
 - **Credentials:** reads the key only through Hermes's secret scope. It stores nothing.
 - **Nothing else:** no processes started, no telemetry, no self-update. Standard library only, no dependencies.

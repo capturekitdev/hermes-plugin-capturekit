@@ -49,7 +49,7 @@ class Calls(list):
                 raise urllib.error.HTTPError(request.full_url, status, "error", {}, io.BytesIO(json.dumps(payload).encode()))
             return FakeResponse(json.dumps(payload).encode())
 
-        self.monkeypatch.setattr(_client.urllib.request, "urlopen", urlopen)
+        self.monkeypatch.setattr(_client._OPENER, "open", urlopen)
 
 
 @pytest.fixture
@@ -145,7 +145,7 @@ def test_unreachable_api(api_key, monkeypatch):
     def urlopen(request, timeout):
         raise urllib.error.URLError("down")
 
-    monkeypatch.setattr(_client.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(_client._OPENER, "open", urlopen)
     assert run('capturekit_analyze', {'url': 'https://example.com', 'custom_prompt': 'Who is it for?'}) == {"error": "CaptureKit: could not reach the API"}
 
 
@@ -183,7 +183,7 @@ def _binary(monkeypatch, recorded, body, content_type):
         recorded.append(request)
         return Binary(body)
 
-    monkeypatch.setattr(_client.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(_client._OPENER, "open", urlopen)
 
 
 def test_screenshot_is_saved_in_the_hermes_screenshot_cache(api_key, monkeypatch, tmp_path):
